@@ -14,11 +14,15 @@ ENTRY = (
 
 
 def checked_entry() -> str:
-    """Return the entry after confirming it fits the 1-280 character gate."""
+    """Return the entry after confirming it is one sentence, 1-280 chars."""
     if not 1 <= len(ENTRY) <= 280:
         raise ValueError(f"entry length {len(ENTRY)} outside 1-280")
     if "\n" in ENTRY or "\r" in ENTRY:
         raise ValueError("entry must be a single line")
+    if ENTRY[-1] not in ".!?":
+        raise ValueError("entry must end with sentence-ending punctuation")
+    if any(mark in ENTRY[:-1] for mark in ".!?"):
+        raise ValueError("entry must be exactly one sentence")
     return ENTRY
 
 
